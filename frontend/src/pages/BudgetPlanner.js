@@ -19,32 +19,34 @@ const defaultBudgetData = {
 };
 
 export default function BudgetPlanner() {
-  const [budgetData, setBudgetData] = useState(defaultBudgetData);
+  const [budgetData, setBudgetData] = useState(() => {
+    // Initialize from localStorage on first render
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        const now = new Date();
+        // Reset if different month
+        if (parsed.currentMonth !== now.getMonth() || parsed.currentYear !== now.getFullYear()) {
+          return {
+            ...defaultBudgetData,
+            monthlyBudget: parsed.monthlyBudget,
+            currentMonth: now.getMonth(),
+            currentYear: now.getFullYear(),
+          };
+        }
+        return parsed;
+      } catch (e) {
+        return defaultBudgetData;
+      }
+    }
+    return defaultBudgetData;
+  });
   const [newBudget, setNewBudget] = useState('');
   const [newExpense, setNewExpense] = useState({ amount: '', description: '', date: new Date().toISOString().split('T')[0] });
   const [isAddingExpense, setIsAddingExpense] = useState(false);
 
-  // Load from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      // Reset if different month
-      const now = new Date();
-      if (parsed.currentMonth !== now.getMonth() || parsed.currentYear !== now.getFullYear()) {
-        setBudgetData({
-          ...defaultBudgetData,
-          monthlyBudget: parsed.monthlyBudget,
-          currentMonth: now.getMonth(),
-          currentYear: now.getFullYear(),
-        });
-      } else {
-        setBudgetData(parsed);
-      }
-    }
-  }, []);
-
-  // Save to localStorage
+  // Save to localStorage whenever budgetData changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(budgetData));
   }, [budgetData]);

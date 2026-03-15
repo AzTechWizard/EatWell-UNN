@@ -43,35 +43,35 @@ export default function Home() {
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* Left Content */}
             <div className="text-center md:text-left">
               <Badge className="bg-primary/10 text-primary border-0 mb-4 font-medium">
                 For UNN Students
               </Badge>
-              <h1 className="font-poppins text-4xl sm:text-5xl lg:text-6xl font-bold text-secondary mb-6 tracking-tight" data-testid="hero-headline">
+              <h1 className="font-poppins text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-secondary mb-4 md:mb-6 tracking-tight" data-testid="hero-headline">
                 Find <span className="text-primary">Affordable Food</span> Near UNN
               </h1>
-              <p className="text-lg text-textMuted mb-8 max-w-lg">
+              <p className="text-base md:text-lg text-textMuted mb-6 md:mb-8 max-w-lg mx-auto md:mx-0">
                 Discover cheap meals, halal food, student cafeterias, and grocery stores near campus. 
                 Eat well without breaking your budget.
               </p>
 
               {/* Search Bar */}
-              <form onSubmit={handleSearch} className="mb-6">
+              <form onSubmit={handleSearch} className="mb-4 md:mb-6">
                 <div className="relative max-w-md mx-auto md:mx-0">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Search className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-gray-400" />
                   <Input
                     type="text"
-                    placeholder="Search cheap meals under 300 RUB..."
+                    placeholder="Search meals under 300₽..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 pr-4 h-14 rounded-full bg-white shadow-lg border-0 text-base focus:ring-2 focus:ring-primary/30"
+                    className="pl-10 md:pl-12 pr-20 md:pr-24 h-12 md:h-14 rounded-full bg-white shadow-lg border-0 text-sm md:text-base focus:ring-2 focus:ring-primary/30"
                     data-testid="hero-search-input"
                   />
                   <Button 
                     type="submit"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-primary hover:bg-primary-hover px-6"
+                    className="absolute right-1.5 md:right-2 top-1/2 -translate-y-1/2 rounded-full bg-primary hover:bg-primary-hover px-4 md:px-6 h-9 md:h-10 text-sm"
                     data-testid="hero-search-btn"
                   >
                     Search
@@ -125,18 +125,18 @@ export default function Home() {
       </section>
 
       {/* Feature Cards */}
-      <section className="py-16 bg-paper" data-testid="features-section">
+      <section className="py-10 md:py-16 bg-paper" data-testid="features-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-poppins text-3xl md:text-4xl font-bold text-secondary mb-4">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="font-poppins text-2xl md:text-3xl lg:text-4xl font-bold text-secondary mb-3 md:mb-4">
               What are you looking for?
             </h2>
-            <p className="text-textMuted max-w-2xl mx-auto">
+            <p className="text-sm md:text-base text-textMuted max-w-2xl mx-auto">
               Quick access to all the food options around Lobachevsky University
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
             {featureCards.map((card, idx) => {
               const Icon = card.icon;
               return (
@@ -146,12 +146,12 @@ export default function Home() {
                   onClick={() => navigate(card.path)}
                   data-testid={`feature-card-${idx}`}
                 >
-                  <CardContent className="p-5 md:p-6 text-center">
-                    <div className={`w-14 h-14 ${card.color} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform`}>
-                      <Icon className="w-7 h-7 text-white" />
+                  <CardContent className="p-3 md:p-6 text-center">
+                    <div className={`w-10 h-10 md:w-14 md:h-14 ${card.color} rounded-xl md:rounded-2xl flex items-center justify-center mx-auto mb-2 md:mb-4 group-hover:scale-110 transition-transform`}>
+                      <Icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
                     </div>
-                    <h3 className="font-poppins font-semibold text-secondary mb-1">{card.title}</h3>
-                    <p className="text-sm text-textMuted">{card.desc}</p>
+                    <h3 className="font-poppins font-semibold text-sm md:text-base text-secondary mb-0.5 md:mb-1">{card.title}</h3>
+                    <p className="text-xs md:text-sm text-textMuted hidden sm:block">{card.desc}</p>
                   </CardContent>
                 </Card>
               );
@@ -161,14 +161,14 @@ export default function Home() {
       </section>
 
       {/* Popular Student Food Spots */}
-      <section className="py-16" data-testid="popular-spots-section">
+      <section className="py-10 md:py-16" data-testid="popular-spots-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-6 md:mb-8">
             <div>
-              <h2 className="font-poppins text-3xl md:text-4xl font-bold text-secondary mb-2">
+              <h2 className="font-poppins text-2xl md:text-3xl lg:text-4xl font-bold text-secondary mb-1 md:mb-2">
                 Popular Student Spots
               </h2>
-              <p className="text-textMuted">Top-rated places near campus</p>
+              <p className="text-sm md:text-base text-textMuted">Top-rated places near campus</p>
             </div>
             <Button 
               variant="outline" 
@@ -203,24 +203,24 @@ export default function Home() {
       </section>
 
       {/* Quick Stats */}
-      <section className="py-16 bg-secondary text-white">
+      <section className="py-10 md:py-16 bg-secondary text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
             <div>
-              <p className="font-poppins text-4xl md:text-5xl font-bold text-primary mb-2">15+</p>
-              <p className="text-gray-400">Food Places</p>
+              <p className="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-1 md:mb-2">15+</p>
+              <p className="text-xs md:text-sm text-gray-400">Food Places</p>
             </div>
             <div>
-              <p className="font-poppins text-4xl md:text-5xl font-bold text-primary mb-2">6</p>
-              <p className="text-gray-400">Halal Options</p>
+              <p className="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-1 md:mb-2">6</p>
+              <p className="text-xs md:text-sm text-gray-400">Halal Options</p>
             </div>
             <div>
-              <p className="font-poppins text-4xl md:text-5xl font-bold text-primary mb-2">100₽</p>
-              <p className="text-gray-400">Cheapest Meal</p>
+              <p className="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-1 md:mb-2">100₽</p>
+              <p className="text-xs md:text-sm text-gray-400">Cheapest Meal</p>
             </div>
             <div>
-              <p className="font-poppins text-4xl md:text-5xl font-bold text-primary mb-2">0.1km</p>
-              <p className="text-gray-400">Nearest Spot</p>
+              <p className="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-1 md:mb-2">0.1km</p>
+              <p className="text-xs md:text-sm text-gray-400">Nearest Spot</p>
             </div>
           </div>
         </div>

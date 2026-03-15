@@ -11,9 +11,28 @@ export default function SearchResults() {
   const results = useMemo(() => {
     if (!query.trim()) return [];
     
-    const searchTerms = query.toLowerCase().split(' ');
+    const lowerQuery = query.toLowerCase();
+    
+    // Handle price queries like "under 200" or "under 300"
+    const priceMatch = lowerQuery.match(/under\s*(\d+)/i);
+    const maxPrice = priceMatch ? parseInt(priceMatch[1]) : null;
+    
+    // Remove price part from search terms for text matching
+    const cleanQuery = lowerQuery.replace(/under\s*\d+/i, '').trim();
+    const searchTerms = cleanQuery ? cleanQuery.split(' ').filter(t => t.length > 0) : [];
     
     return restaurants.filter(place => {
+      // If price filter exists, check price first
+      if (maxPrice !== null && place.avgPrice > maxPrice) {
+        return false;
+      }
+      
+      // If only price filter (no other terms), return all matching price
+      if (searchTerms.length === 0 && maxPrice !== null) {
+        return true;
+      }
+      
+      // Text search
       const searchableText = [
         place.name,
         place.nameRu,
@@ -24,16 +43,10 @@ export default function SearchResults() {
         ...(place.popularItems || []),
         ...(place.tags || []),
         place.isHalal ? 'halal' : '',
+        'food', 'restaurant', 'cafe', 'meal',
       ].join(' ').toLowerCase();
 
-      // Check price queries
-      const priceMatch = query.match(/under\s*(\d+)/i);
-      if (priceMatch) {
-        const maxPrice = parseInt(priceMatch[1]);
-        if (place.avgPrice > maxPrice) return false;
-      }
-
-      return searchTerms.some(term => searchableText.includes(term));
+      return searchTerms.length === 0 || searchTerms.some(term => searchableText.includes(term));
     });
   }, [query]);
 

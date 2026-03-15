@@ -106,10 +106,10 @@ export default function FoodMap() {
       </div>
 
       {/* Map Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid lg:grid-cols-3 gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+        <div className="grid lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Map */}
-          <div className="lg:col-span-2 h-[500px] md:h-[600px] rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+          <div className="lg:col-span-2 h-[350px] sm:h-[450px] md:h-[500px] lg:h-[600px] rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-gray-200">
             <MapContainer 
               center={unnCenter} 
               zoom={15} 
@@ -179,11 +179,11 @@ export default function FoodMap() {
           </div>
 
           {/* Places List */}
-          <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 h-fit max-h-[600px] overflow-y-auto">
-            <h3 className="font-poppins font-semibold text-lg mb-4">
+          <div className="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-sm border border-gray-100 h-fit max-h-[300px] lg:max-h-[600px] overflow-y-auto">
+            <h3 className="font-poppins font-semibold text-base sm:text-lg mb-3 sm:mb-4">
               {filteredPlaces.length} Places Found
             </h3>
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               {filteredPlaces.map(place => (
                 <div 
                   key={place.id}
