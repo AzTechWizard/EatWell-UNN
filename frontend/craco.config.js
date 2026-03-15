@@ -3,8 +3,8 @@ const path = require("path");
 require("dotenv").config();
 
 // Check if we're in development/preview mode (not production build)
-// Craco sets NODE_ENV=development for start, NODE_ENV=production for build
 const isDevServer = process.env.NODE_ENV !== "production";
+const isVercel = process.env.VERCEL === "1";
 
 // Environment variable overrides
 const config = {
@@ -16,10 +16,14 @@ let WebpackHealthPlugin;
 let setupHealthEndpoints;
 let healthPluginInstance;
 
-if (config.enableHealthCheck) {
-  WebpackHealthPlugin = require("./plugins/health-check/webpack-health-plugin");
-  setupHealthEndpoints = require("./plugins/health-check/health-endpoints");
-  healthPluginInstance = new WebpackHealthPlugin();
+if (config.enableHealthCheck && !isVercel) {
+  try {
+    WebpackHealthPlugin = require("./plugins/health-check/webpack-health-plugin");
+    setupHealthEndpoints = require("./plugins/health-check/health-endpoints");
+    healthPluginInstance = new WebpackHealthPlugin();
+  } catch (e) {
+    console.warn("Health check plugins not found, skipping...");
+  }
 }
 
 let webpackConfig = {
@@ -81,8 +85,8 @@ webpackConfig.devServer = (devServerConfig) => {
   return devServerConfig;
 };
 
-// Wrap with visual edits (automatically adds babel plugin, dev server, and overlay in dev mode)
-if (isDevServer) {
+// Wrap with visual edits only in development (not for Vercel builds)
+if (isDevServer && !isVercel) {
   try {
     const { withVisualEdits } = require("@emergentbase/visual-edits/craco");
     webpackConfig = withVisualEdits(webpackConfig);
@@ -92,7 +96,8 @@ if (isDevServer) {
         "[visual-edits] @emergentbase/visual-edits not installed — visual editing disabled."
       );
     } else {
-      throw err;
+      // Don't throw, just warn for Vercel compatibility
+      console.warn("[visual-edits] Error loading visual edits:", err.message);
     }
   }
 }

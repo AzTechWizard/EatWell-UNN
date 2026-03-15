@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# EatWell UNN - Student Food Discovery Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive website to help students at Lobachevsky State University of Nizhny Novgorod find affordable food, halal restaurants, cheap groceries, and budget-friendly meal options near campus.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Affordable Meals** - Find cheap food options with price filters
+- **Halal Food** - Dedicated section for halal certified and halal-friendly restaurants
+- **Campus Cafeterias** - University canteen listings with prices
+- **Grocery Stores** - Budget shopping options near campus
+- **Student Recipes** - Easy, cheap recipes for dorm cooking
+- **Interactive Food Map** - Leaflet-based map with all food locations
+- **Budget Planner** - Track monthly food spending with localStorage
+- **Smart Meal Finder** - Get recommendations based on budget, food type, and time
+- **Quick Meals** - Find food based on time between classes
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 19
+- Tailwind CSS
+- Leaflet for maps
+- Shadcn/UI components
+- LocalStorage for data persistence
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Deployment to Vercel
 
-### `npm test`
+### Option 1: Deploy via Vercel Dashboard
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Push the `frontend` folder to your GitHub repository
+2. Go to [Vercel](https://vercel.com) and import your repository
+3. Set the **Root Directory** to `frontend`
+4. Vercel will auto-detect the settings from `vercel.json`
+5. Click Deploy
 
-### `npm run build`
+### Option 2: Deploy via Vercel CLI
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+cd frontend
+npx vercel
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Environment Variables (Optional)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+If you have a backend API, set this in Vercel:
+- `REACT_APP_BACKEND_URL` - Your backend API URL
 
-### `npm run eject`
+## Local Development
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+cd frontend
+yarn install
+yarn start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Build
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+yarn build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+```
+frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── ui/           # Shadcn components
+│   │   ├── Navbar.js
+│   │   ├── Footer.js
+│   │   └── FoodCard.js
+│   ├── pages/
+│   │   ├── Home.js
+│   │   ├── AffordableMeals.js
+│   │   ├── HalalFood.js
+│   │   ├── CampusCafeterias.js
+│   │   ├── GroceryStores.js
+│   │   ├── StudentRecipes.js
+│   │   ├── FoodMap.js
+│   │   ├── BudgetPlanner.js
+│   │   ├── SmartMealFinder.js
+│   │   ├── BetweenClasses.js
+│   │   ├── About.js
+│   │   └── SearchResults.js
+│   ├── data/
+│   │   └── mockData.js   # Sample restaurant data
+│   ├── App.js
+│   ├── App.css
+│   └── index.css
+├── vercel.json           # Vercel configuration
+├── package.json
+└── tailwind.config.js
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Created By
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Ahzam Zafar**  
+Student ID: s25380705  
+Lobachevsky State University of Nizhny Novgorod
