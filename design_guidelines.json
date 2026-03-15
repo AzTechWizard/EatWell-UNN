@@ -1,0 +1,139 @@
+{
+  "project_name": "EatWell UNN",
+  "app_type": "Student Food Discovery Platform",
+  "design_philosophy": {
+    "persona": "E1: The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix 'University Utility' with 'Street Food Zest'.",
+      "Emotion First: The app should feel 'Hungry', 'Cheap', and 'Social'.",
+      "Content is King: Food photos must be huge. Prices must be tiny but visible.",
+      "Negative Space: Don't clutter. Let the food breathe.",
+      "Contrast: High contrast for accessibility (WCAG AA). Green vs Charcoal."
+    ],
+    "anti_patterns": [
+      "No generic 'Blue' typically found in social apps.",
+      "No 'Inter' for Headings. Use Poppins with character.",
+      "No perfect symmetry. Use irregular grids for the 'Feed'.",
+      "No gradients on text. Keep it legible and bold."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Poppins, sans-serif",
+      "body": "Inter, sans-serif",
+      "accent": "Caveat, cursive"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed text-gray-600",
+      "caption": "text-sm text-gray-500 uppercase tracking-widest"
+    },
+    "installation": "Import Google Fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap');"
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#2ecc71",
+        "foreground": "#ffffff",
+        "hover": "#27ae60"
+      },
+      "secondary": {
+        "DEFAULT": "#333333",
+        "foreground": "#ffffff"
+      },
+      "accent": {
+        "DEFAULT": "#f1c40f",
+        "foreground": "#000000",
+        "description": "Used for Ratings, 'Best Value' tags, and Callouts."
+      },
+      "background": {
+        "DEFAULT": "#ffffff",
+        "paper": "#f8f9fa",
+        "subtle": "#f1f2f6"
+      },
+      "text": {
+        "main": "#2c3e50",
+        "muted": "#7f8c8d"
+      },
+      "status": {
+        "halal": "#2ecc71",
+        "budget": "#e67e22",
+        "closed": "#e74c3c"
+      }
+    },
+    "theme_strategy": "Light Mode Dominant (Fresh/Clean vibe). Dark mode toggle optional but secondary."
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_system": {
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8 (The Tetris Grid)",
+      "dashboard": "grid grid-cols-1 md:grid-cols-4 gap-6 (High Density)",
+      "feed": "columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 (Masonry for Food Cards)"
+    },
+    "spacing": {
+      "section_padding": "py-16 md:py-24",
+      "element_gap": "gap-4 md:gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 rounded-full px-8 py-3 font-semibold shadow-lg hover:shadow-xl transition-all active:scale-95",
+      "secondary": "bg-secondary text-white hover:bg-secondary/90 rounded-full px-6 py-2 font-medium",
+      "ghost": "hover:bg-gray-100 text-gray-700 rounded-lg px-4 py-2"
+    },
+    "cards": {
+      "food_card": "group relative overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-md transition-all border border-gray-100",
+      "budget_card": "bg-background-paper rounded-xl p-6 border-l-4 border-primary shadow-sm"
+    },
+    "navigation": {
+      "mobile": "Fixed bottom bar, glassmorphism (backdrop-blur-md bg-white/90), iconic labels.",
+      "desktop": "Sticky top header, minimal height, bold logo, clear search bar."
+    },
+    "inputs": {
+      "search": "rounded-full bg-gray-100 border-transparent focus:border-primary focus:bg-white transition-all pl-12 h-12"
+    }
+  },
+  "assets": {
+    "image_urls": {
+      "hero_students": "https://images.unsplash.com/photo-1758270705657-f28eec1a5694?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHw0fHx1bml2ZXJzaXR5JTIwc3R1ZGVudHMlMjBlYXRpbmclMjB0b2dldGhlciUyMGxhdWdoaW5nfGVufDB8fHx8MTc3MzU2NjIyMnww&ixlib=rb-4.1.0&q=85",
+      "students_laughing": "https://images.unsplash.com/photo-1763890869755-f1dce911f196?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwzfHx1bml2ZXJzaXR5JTIwc3R1ZGVudHMlMjBlYXRpbmclMjB0b2dldGhlciUyMGxhdWdoaW5nfGVufDB8fHx8MTc3MzU2NjIyMnww&ixlib=rb-4.1.0&q=85",
+      "burger_gourmet": "https://images.unsplash.com/photo-1674667447541-ea359a9d6a65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxkZWxpY2lvdXMlMjBidXJnZXIlMjB3aXRoJTIwZnJpZXMlMjBnb3VybWV0fGVufDB8fHx8MTc3MzU2NjIyM3ww&ixlib=rb-4.1.0&q=85",
+      "burger_holding": "https://images.unsplash.com/photo-1585297099673-c83762f0fd4e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwzfHxkZWxpY2lvdXMlMjBidXJnZXIlMjB3aXRoJTIwZnJpZXMlMjBnb3VybWV0fGVufDB8fHx8MTc3MzU2NjIyM3ww&ixlib=rb-4.1.0&q=85",
+      "salad_bowl": "https://images.unsplash.com/photo-1649067907464-174b77a64a9e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMGhlYWx0aHklMjBzYWxhZCUyMGJvd2x8ZW58MHx8fHwxNzczNTY2MjIzfDA&ixlib=rb-4.1.0&q=85",
+      "halal_sign": "https://images.unsplash.com/photo-1761207299390-2ebe394e99b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxoYWxhbCUyMGZvb2QlMjBzaWduJTIwcmVzdGF1cmFudHxlbnwwfHx8fDE3NzM1NjYyMjR8MA&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred_set": ["Utensils", "MapPin", "Wallet", "Heart", "Clock", "Search", "Menu", "X", "ChevronRight", "Star", "Leaf"]
+    }
+  },
+  "functionality_specs": {
+    "map": "Use 'react-leaflet'. Centers on Nizhny Novgorod (56.2965, 43.9361). Custom markers for food types.",
+    "storage": "Use localStorage for 'budget_data' and 'favorites_list'. No auth required.",
+    "data_mock": "Create a robust 'data/restaurants.js' with at least 15 items including 'Shawarma on Pokrovka', 'Student Canteen #5', 'Magnit Grocery'."
+  },
+  "page_specific_rules": {
+    "home": "Hero section must scream 'STUDENT LIFE'. Use the 'students_laughing' image with a bold overlay: 'Eat Good. Pay Less.' Search bar prominent.",
+    "halal": "Use Green Badges/Borders. Clearly verify 'Halal Certified' in UI.",
+    "budget": "Use color-coding: Green ($), Yellow ($$), Red ($$$). Progress bar for monthly budget."
+  },
+  "implementation_steps": [
+    "Step 1: Install dependencies: `yarn add react-leaflet leaflet` (if missing).",
+    "Step 2: Setup Tailwind Theme in `tailwind.config.js` with new colors and fonts.",
+    "Step 3: Create `src/components/ui/FoodCard.js` - The core building block.",
+    "Step 4: Build `src/data/mockData.js` with Nizhny Novgorod locations.",
+    "Step 5: Implement `src/pages/Home.js` with Bento Grid layout.",
+    "Step 6: Build `src/pages/Map.js` with Leaflet.",
+    "Step 7: Add 'Budget Tracker' logic using localStorage in `src/pages/Budget.js`.",
+    "Step 8: Final Polish - Add framer-motion for smooth page transitions."
+  ],
+  "UNIVERSAL_GUIDELINES": {
+    "file_extension": "ALWAYS use .js for new files (project is JS-based).",
+    "imports": "Use absolute imports `@/` where possible if configured, else relative.",
+    "export_style": "Named exports for components, Default for pages.",
+    "accessibility": "Ensure all inputs have aria-labels. Colors must pass contrast checks."
+  }
+}
